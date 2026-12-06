@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Relay Hub · 实时转发控制台</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">DR</div>
+        <div class="brand-text">
+          <strong>Discord Relay</strong>
+          <span>实时转发控制台</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-group">
+          <div class="nav-label">监控中心</div>
+          <a href="#/overview" data-page="overview" class="nav-item"><span class="ni">📊</span>概览</a>
+          <a href="#/logs" data-page="logs" class="nav-item"><span class="ni">📋</span>日志</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">转发配置</div>
+          <a href="#/accounts" data-page="accounts" class="nav-item"><span class="ni">👤</span>账户</a>
+          <a href="#/rules" data-page="rules" class="nav-item"><span class="ni">📋</span>规则</a>
+          <a href="#/add-rule" data-page="add-rule" class="nav-item"><span class="ni">➕</span>添加规则</a>
+          <a href="#/replacements" data-page="replacements" class="nav-item"><span class="ni">🔄</span>替换规则</a>
+          <a href="#/whitelist" data-page="whitelist" class="nav-item"><span class="ni">👥</span>白名单</a>
+          <a href="#/email" data-page="email" class="nav-item"><span class="ni">📧</span>Email</a>
+          <a href="#/filters" data-page="filters" class="nav-item"><span class="ni">🔍</span>过滤器</a>
+          <a href="#/watermark" data-page="watermark" class="nav-item"><span class="ni">🖼️</span>水印</a>
+          <a href="#/proxy" data-page="proxy" class="nav-item"><span class="ni">🌐</span>代理</a>
+          <a href="#/settings" data-page="settings" class="nav-item"><span class="ni">⚙️</span>设置</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">历史记录</div>
+          <a href="#/email-history" data-page="email-history" class="nav-item"><span class="ni">📧</span>邮件历史</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="live-box">
+          <span class="pulse"></span>
+          <div>
+            <strong id="liveLabel">连接中…</strong>
+            <small id="liveSub">正在同步状态</small>
+          </div>
+        </div>
+        <div class="version">v1.0.0 · Local Build</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="crumb">控制台 <span>/</span> <b id="crumbPage">概览</b></div>
+          <h1 id="pageTitle">概览</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="clock" id="clock"></div>
+          <button class="btn btn-ghost" id="btnRefresh" title="刷新数据">↻ 刷新</button>
+          <button class="btn btn-ghost" id="btnLogout" title="退出登录">退出</button>
+          <div class="avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <div class="loading-state"><div class="spinner"></div><span>正在加载控制台…</span></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastHost" class="toast-host"></div>
+  <div id="modalHost"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

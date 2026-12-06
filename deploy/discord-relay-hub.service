@@ -1,0 +1,31 @@
+[Unit]
+Description=Discord Relay Hub - Discord to Telegram and Email relay
+Documentation=https://github.com/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=drh
+Group=drh
+WorkingDirectory=/opt/discord-relay-hub
+EnvironmentFile=/opt/discord-relay-hub/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/discord-relay-hub/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

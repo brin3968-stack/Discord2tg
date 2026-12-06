@@ -1,0 +1,9 @@
+node_modules
+data
+*.log
+preview-*.png
+.git
+.gitignore
+test
+deploy
+README.md
